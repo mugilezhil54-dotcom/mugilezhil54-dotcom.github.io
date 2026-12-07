@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mugil E. CAD Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, a working engineer's sheet, not a sales page
+   IDEA: an engineering drawing sheet with a title block, like a Fusion 360 drawing export
+   PICTURE: the real exploded render of the Arduino Uno enclosure, large, framed like a viewport
+   COLOUR and TYPE: graphite viewport ground, paper-white panels, one signal orange; Barlow Condensed + Barlow
+   LAYOUT: sheet header, hero render, project with gallery + spec table, services, process, contact title block */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#121519);--paper:light-dark(#ffffff,#1b2027);--ink:light-dark(#15191e,#e9edf1);--mute:light-dark(#5b6570,#9aa5b1);--line:light-dark(#d3d8de,#2c333c);--vp:#2a3039;--acc:#ff6a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(32px,5vw,72px) 0}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.mark{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.mark b{color:var(--acc)}
+.nav{display:flex;gap:20px;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--mute);font-weight:500}.nav a:hover{color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="mark">MUGIL E.<b> /</b> CAD</div>
+  <nav class="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,58px)}
+.hero h1 span{color:var(--acc)}
+.lede{font-size:18px;color:var(--mute);max-width:34em;margin:18px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 12px;font-size:14px;font-weight:500}
+.vp{position:relative;background:var(--vp);border-radius:10px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(0,0,0,.45)}
+.vp img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vp figcaption{position:absolute;left:12px;bottom:10px;color:#cfd6de;font-size:13px;background:rgba(18,21,25,.7);padding:4px 10px;border-radius:4px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>3D-printable enclosures and parts, <span>designed to fit</span> the first time.</h1>
+    <p class="lede">I'm Mugil, an engineering student and CAD designer working in Autodesk Fusion 360. I turn board dimensions, sketches or rough ideas into clean, parametric models that are ready to print.</p>
+    <ul class="chips"><li>Fusion 360</li><li>3D printing (FDM)</li><li>PCB enclosures</li><li>Ansys FEA</li><li>STL · STEP · F3D</li></ul>
+  </div>
+  <figure class="vp" style="margin:0">
+    <img src="exploded.jpg" alt="Exploded view of a grey 3D-printable Arduino Uno enclosure with a vented lid lifted above the base">
+    <figcaption>Arduino Uno enclosure: exploded view</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.work{background:var(--paper);border-block:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);margin-top:28px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 100%;scroll-snap-align:start;margin:0;background:var(--vp);border-radius:10px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{padding:10px 14px;color:#cfd6de;font-size:14px}
+.galnav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.galnav button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 15px Barlow,sans-serif;cursor:pointer;padding:0 14px}
+.galnav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.galnav span{color:var(--mute);font-size:14px;margin-left:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+.spec th,.spec td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{color:var(--mute);font-weight:500;width:42%;padding-right:12px}
+.proj p{color:var(--mute);margin:10px 0 0}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <div class="proj">
+    <div>
+      <div class="gal" id="gal" tabindex="0" aria-label="Project images">
+        <figure><img src="exploded.jpg" alt="Exploded view of the enclosure"><figcaption>Exploded view: base and press-fit lid</figcaption></figure>
+        <figure><img src="ports.jpg" alt="Side wall with USB-B and DC jack cutouts"><figcaption>Port side: USB-B and DC barrel jack cutouts</figcaption></figure>
+        <figure><img src="inside.jpg" alt="Open base showing a PCB screw standoff"><figcaption>Inside the base: M3 standoffs on the board's hole pattern</figcaption></figure>
+        <figure><img src="top.jpg" alt="Top view of the lid with six vent slots"><figcaption>Lid: six ventilation slots</figcaption></figure>
+      </div>
+      <div class="galnav"><button type="button" id="prev" aria-label="Previous image">Prev</button><button type="button" id="next" aria-label="Next image">Next</button><span id="count">1 / 4</span></div>
+    </div>
+    <div>
+      <h3>Arduino Uno enclosure</h3>
+      <p>A two-part, print-ready case modelled as a fully parametric Fusion 360 design, so wall thickness, clearance and heights can be changed in seconds for a different board.</p>
+      <table class="spec">
+        <tr><th>Board</th><td>Arduino Uno R3 (68.6 × 53.3 mm)</td></tr>
+        <tr><th>Outer size</th><td>74.6 × 59.3 × 24 mm</td></tr>
+        <tr><th>Walls / floor</th><td>2 mm, 1 mm board clearance</td></tr>
+        <tr><th>Mounting</th><td>4 standoffs, 5 mm high, for M3 self-tapping screws</td></tr>
+        <tr><th>Openings</th><td>USB-B and DC jack, 1 mm margin each side</td></tr>
+        <tr><th>Lid</th><td>Press-fit lip with 0.2 mm gap, 6 vent slots</td></tr>
+        <tr><th>Files</th><td>STL (base, lid), STEP, editable F3D</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.svc article{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px}
+.svc p{color:var(--mute);margin:8px 0 0}
+.other{margin-top:28px;color:var(--mute);max-width:60em}
+.other b{color:var(--ink)}
+@media(max-width:860px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2>What I can design for you</h2>
+  <div class="svc">
+    <article><h3>Electronics enclosures</h3><p>Cases for PCBs, Arduino, ESP32 and Raspberry Pi boards, with standoffs, connector and button cutouts, vents and screw-on or press-fit lids.</p></article>
+    <article><h3>Functional printed parts</h3><p>Brackets, mounts, clips and adapters modelled from your measurements or a sketch, with tolerances chosen for FDM printing.</p></article>
+    <article><h3>Sketch to CAD</h3><p>Turning drawings, photos or measurements of an existing part into a clean, editable Fusion 360 model with STEP export.</p></article>
+  </div>
+  <p class="other"><b>Background:</b> I also design my own robotics hardware, including an agricultural ground robot modelled in Fusion 360 and checked with FEA in Ansys, so I design for real loads and real assembly, not only for the render.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 0;padding:0;list-style:none;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{padding:18px 18px 0 0;counter-increment:s}
+.steps li::before{content:"Step " counter(s);display:block;color:var(--acc);font:700 15px "Barlow Condensed",sans-serif;margin-bottom:6px}
+.steps p{color:var(--mute);margin:6px 0 0;font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band work" id="process"><div class="wrap">
+  <h2>How a project runs</h2>
+  <ol class="steps">
+    <li><h3>Brief</h3><p>You send board dimensions, a sketch, photos or an existing file, plus how it will be printed.</p></li>
+    <li><h3>First model</h3><p>I share screenshots of the model so you can check fit and layout early.</p></li>
+    <li><h3>Revisions</h3><p>We adjust cutouts, tolerances and details until it is right.</p></li>
+    <li><h3>Delivery</h3><p>Print-ready STL plus STEP and the editable Fusion 360 file.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.tb{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));border:2px solid var(--ink);background:var(--paper);border-radius:4px;margin-top:24px}
+.tb div{padding:14px 16px;border-left:1px solid var(--line)}.tb div:first-child{border-left:0}
+.tb small{display:block;color:var(--mute);font-size:13px}
+.tb strong{font:700 20px "Barlow Condensed",sans-serif}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;background:var(--acc);color:#1a0d05;border-radius:8px;font-weight:600;text-decoration:none}
+.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:700px){.tb{grid-template-columns:1fr 1fr}.tb div:nth-child(3){border-left:0}.tb div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2>Have a board that needs a case?</h2>
+  <div class="tb" role="group" aria-label="Contact details">
+    <div><small>Designer</small><strong>Mugil E.</strong></div>
+    <div><small>Based in</small><strong>India</strong></div>
+    <div><small>Software</small><strong>Fusion 360</strong></div>
+    <div><small>Languages</small><strong>English</strong></div>
+  </div>
+  <a class="cta" href="https://www.fiverr.com/mugilezhil">Message me on Fiverr</a>
+</div></section>
+
+<script>
+{
+const g=document.getElementById('gal'),n=g.children.length,c=document.getElementById('count');
+const idx=()=>Math.round(g.scrollLeft/g.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(n-1,i));g.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+document.getElementById('prev').addEventListener('click',()=>go(idx()-1));
+document.getElementById('next').addEventListener('click',()=>go(idx()+1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+g.addEventListener('scroll',()=>{c.textContent=(idx()+1)+' / '+n},{passive:true});
+}
+</script>
+</body>
+</html>
