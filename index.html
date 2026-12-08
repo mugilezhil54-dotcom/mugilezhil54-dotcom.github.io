@@ -35,7 +35,7 @@ a{color:inherit}
 </style>
 <header class="top"><div class="wrap">
   <div class="mark">MUGIL E.<b> /</b> CAD</div>
-  <nav class="nav"><a href="#work">Work</a><a href="#parts">Parts</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <nav class="nav"><a href="#work">Work</a><a href="#parts">Parts</a><a href="#assemblies">Assemblies</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -54,7 +54,7 @@ a{color:inherit}
   <div>
     <h1>3D-printable enclosures and parts, <span>designed to fit</span> the first time.</h1>
     <p class="lede">I'm Mugil, an engineering student and CAD designer working in Autodesk Fusion 360. I turn board dimensions, sketches or rough ideas into clean, parametric models that are ready to print.</p>
-    <ul class="chips"><li>Fusion 360</li><li>3D printing (FDM)</li><li>PCB enclosures</li><li>Brackets and mounts</li><li>Ansys FEA</li><li>STL · STEP · F3D</li></ul>
+    <ul class="chips"><li>Fusion 360</li><li>3D printing (FDM)</li><li>PCB enclosures</li><li>Brackets and mounts</li><li>Gears and mechanisms</li><li>Engineering drawings</li><li>Ansys FEA</li><li>STL · STEP · F3D</li></ul>
   </div>
   <figure class="vp" style="margin:0">
     <img src="exploded.jpg" alt="Exploded view of a grey 3D-printable Arduino Uno enclosure with a vented lid lifted above the base">
@@ -131,7 +131,56 @@ a{color:inherit}
 </div></section>
 
 <style>
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.asm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.asm article{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.asm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--vp)}
+.asm .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.asm p{color:var(--mute);margin:0;font-size:15px}
+.asm ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.asm a.more{margin-top:auto;font-weight:600;color:var(--acc);text-decoration:none}
+.asm a.more:hover{text-decoration:underline}
+.drw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,40px);align-items:center;margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}
+.drw img{display:block;width:100%;border-radius:6px;background:#fff}
+.drw p{color:var(--mute);margin:8px 0 0}
+@media(max-width:960px){.asm{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.asm,.drw{grid-template-columns:1fr}}
+</style>
+<section class="band work" id="assemblies"><div class="wrap">
+  <h2>Assemblies and mechanisms</h2>
+  <p class="serlede">Multi-part designs modelled as full Fusion 360 assemblies with the bought parts in place, then checked for interference through their full range of motion.</p>
+  <div class="asm">
+    <article>
+      <img src="https://raw.githubusercontent.com/mugilezhil54-dotcom/nema17-gearbox-9to1/main/images/02_gear_train_lid_off.jpg" alt="Orange spur gears inside a dark grey gearbox housing with the lid removed" loading="lazy">
+      <div class="bd"><h3>9:1 NEMA 17 gearbox</h3>
+        <p>Two-stage spur reducer with true involute teeth (module 1.25, 20°), in-line output on a 608 bearing.</p>
+        <ul><li>Gear train turned 60° in 5° steps: zero tooth clash</li><li>5 printed parts, 0.1 mm backlash</li></ul>
+        <a class="more" href="https://github.com/mugilezhil54-dotcom/nema17-gearbox-9to1">Files and details →</a></div>
+    </article>
+    <article>
+      <img src="https://raw.githubusercontent.com/mugilezhil54-dotcom/farmrobo-wheel-module/main/images/01_module_outside_iso.jpg" alt="Treaded black tyre on an orange rim with swing arm, shock and frame bracket" loading="lazy">
+      <div class="bd"><h3>Suspended robot wheel</h3>
+        <p>Trailing-arm drive wheel for my FarmRobo ground robot: PLA rim, TPU tyre, JGA25 motor clamp, coil-over shock, 2020 mount.</p>
+        <ul><li>+10 / −14 mm travel with no collisions</li><li>Rim ribs lock the tyre against slip</li></ul>
+        <a class="more" href="https://github.com/mugilezhil54-dotcom/farmrobo-wheel-module">Files and details →</a></div>
+    </article>
+    <article>
+      <img src="https://raw.githubusercontent.com/mugilezhil54-dotcom/pan-tilt-camera-mount/main/images/01_assembly_iso.jpg" alt="Orange two-servo pan-tilt camera mount on a square base" loading="lazy">
+      <div class="bd"><h3>Pan-tilt camera mount</h3>
+        <p>Two-axis SG90 servo mount with a 1/4" camera slot, for robot heads, ESP32-CAM and time-lapse rigs.</p>
+        <ul><li>Tilt swept ±90° with no collisions</li><li>3 printed parts, gusseted yoke</li></ul>
+        <a class="more" href="https://github.com/mugilezhil54-dotcom/pan-tilt-camera-mount">Files and details →</a></div>
+    </article>
+  </div>
+  <div class="drw">
+    <a href="https://github.com/mugilezhil54-dotcom/3d-printable-parts/blob/main/nema17-motor-bracket/NEMA17_Motor_Bracket_Drawing.pdf"><img src="https://raw.githubusercontent.com/mugilezhil54-dotcom/3d-printable-parts/main/nema17-motor-bracket/NEMA17_Motor_Bracket_Drawing.jpg" alt="A3 engineering drawing of the NEMA 17 motor bracket with front, top, side and isometric views" loading="lazy"></a>
+    <div><h3>Engineering drawings</h3>
+      <p>Workshop-ready A3 sheets in first-angle projection: dimensioned views, tolerances on fit-critical features (ISO 2768-m general), notes and a full title block.</p>
+      <p><a class="more" style="color:var(--acc);font-weight:600" href="https://github.com/mugilezhil54-dotcom/3d-printable-parts/blob/main/nema17-motor-bracket/NEMA17_Motor_Bracket_Drawing.pdf">View the sample drawing (PDF) →</a></p></div>
+  </div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
 .svc article{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px}
 .svc p{color:var(--mute);margin:8px 0 0}
 .other{margin-top:28px;color:var(--mute);max-width:60em}
@@ -143,6 +192,7 @@ a{color:inherit}
   <div class="svc">
     <article><h3>Electronics enclosures</h3><p>Cases for PCBs, Arduino, ESP32 and Raspberry Pi boards, with standoffs, connector and button cutouts, vents and screw-on or press-fit lids.</p></article>
     <article><h3>Functional printed parts</h3><p>Brackets, mounts, clips and adapters modelled from your measurements or a sketch, with tolerances chosen for FDM printing.</p></article>
+    <article><h3>Assemblies and drawings</h3><p>Multi-part mechanisms such as gearboxes, mounts and robot modules, checked for interference and motion, plus dimensioned engineering drawings for workshops.</p></article>
     <article><h3>Sketch to CAD</h3><p>Turning drawings, photos or measurements of an existing part into a clean, editable Fusion 360 model with STEP export.</p></article>
   </div>
   <p class="other"><b>Background:</b> I also design my own robotics hardware, including an agricultural ground robot modelled in Fusion 360 and checked with FEA in Ansys, so I design for real loads and real assembly, not only for the render.</p>
