@@ -35,7 +35,7 @@ a{color:inherit}
 </style>
 <header class="top"><div class="wrap">
   <div class="mark">MUGIL E.<b> /</b> CAD</div>
-  <nav class="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <nav class="nav"><a href="#work">Work</a><a href="#parts">Parts</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -54,7 +54,7 @@ a{color:inherit}
   <div>
     <h1>3D-printable enclosures and parts, <span>designed to fit</span> the first time.</h1>
     <p class="lede">I'm Mugil, an engineering student and CAD designer working in Autodesk Fusion 360. I turn board dimensions, sketches or rough ideas into clean, parametric models that are ready to print.</p>
-    <ul class="chips"><li>Fusion 360</li><li>3D printing (FDM)</li><li>PCB enclosures</li><li>Ansys FEA</li><li>STL · STEP · F3D</li></ul>
+    <ul class="chips"><li>Fusion 360</li><li>3D printing (FDM)</li><li>PCB enclosures</li><li>Brackets and mounts</li><li>Ansys FEA</li><li>STL · STEP · F3D</li></ul>
   </div>
   <figure class="vp" style="margin:0">
     <img src="exploded.jpg" alt="Exploded view of a grey 3D-printable Arduino Uno enclosure with a vented lid lifted above the base">
@@ -108,6 +108,29 @@ a{color:inherit}
 </div></section>
 
 <style>
+.ser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.ser figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ser img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--vp)}
+.ser figcaption{padding:14px 16px 16px}
+.ser figcaption p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.serlede{color:var(--mute);max-width:46em;margin:10px 0 0}
+@media(max-width:960px){.ser{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ser{grid-template-columns:1fr}}
+</style>
+<section class="band" id="parts"><div class="wrap">
+  <h2>Functional parts series</h2>
+  <p class="serlede">Six print-ready mechanical parts, each modelled from scratch in Fusion 360 and exported as STL, STEP and an editable F3D file.</p>
+  <div class="ser">
+    <figure><img src="parts/nema17-bracket.jpg" alt="Grey L-shaped NEMA 17 stepper motor bracket with a central bore, four screw holes and two side ribs" loading="lazy"><figcaption><h3>NEMA 17 motor bracket</h3><p>23 mm pilot bore, 31 mm M3 hole pattern, M5 slots in the base for adjustment, and two ribs to stop flex.</p></figcaption></figure>
+    <figure><img src="parts/corner-bracket-2020.jpg" alt="Grey 90 degree corner bracket for 2020 aluminium extrusion with a diagonal gusset" loading="lazy"><figcaption><h3>2020 extrusion corner bracket</h3><p>Right-angle bracket for 20 × 20 mm aluminium profile with mounting holes and a gusset for stiffness.</p></figcaption></figure>
+    <figure><img src="parts/pipe-clamp-25mm.jpg" alt="Grey saddle clamp wrapping over a 25 mm pipe with a screw tab on each side" loading="lazy"><figcaption><h3>25 mm pipe saddle clamp</h3><p>Saddle clamp for 25 mm pipe or conduit, with two screw tabs for mounting to a wall or panel.</p></figcaption></figure>
+    <figure><img src="parts/shaft-coupler-5-8mm.jpg" alt="Grey cylindrical shaft coupler with set-screw holes on the side" loading="lazy"><figcaption><h3>5 to 8 mm shaft coupler</h3><p>Joins a 5 mm motor shaft to an 8 mm lead screw, held with set screws.</p></figcaption></figure>
+    <figure><img src="parts/wall-hook.jpg" alt="Grey L-shaped wall hook with two countersunk screw holes" loading="lazy"><figcaption><h3>Screw-mount wall hook</h3><p>Two-screw wall hook with a raised lip so straps and cables stay on.</p></figcaption></figure>
+    <figure><img src="parts/cable-clip-8mm.jpg" alt="Grey open cable clip for an 8 mm cable on a flat base with a screw hole" loading="lazy"><figcaption><h3>8 mm cable clip</h3><p>Snap-in clip for 8 mm cable with a screw-down base for routing wires on robots and desks.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .svc article{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px}
 .svc p{color:var(--mute);margin:8px 0 0}
@@ -149,11 +172,12 @@ a{color:inherit}
 .tb small{display:block;color:var(--mute);font-size:13px}
 .tb strong{font:700 20px "Barlow Condensed",sans-serif}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;background:var(--acc);color:#1a0d05;border-radius:8px;font-weight:600;text-decoration:none}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:10px}
 .cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:700px){.tb{grid-template-columns:1fr 1fr}.tb div:nth-child(3){border-left:0}.tb div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 <section class="band" id="contact"><div class="wrap">
-  <h2>Have a board that needs a case?</h2>
+  <h2>Need a case or a custom part?</h2>
   <div class="tb" role="group" aria-label="Contact details">
     <div><small>Designer</small><strong>Mugil E.</strong></div>
     <div><small>Based in</small><strong>India</strong></div>
@@ -161,6 +185,7 @@ a{color:inherit}
     <div><small>Languages</small><strong>English</strong></div>
   </div>
   <a class="cta" href="https://www.fiverr.com/mugilezhil">Message me on Fiverr</a>
+  <a class="cta ghost" href="https://github.com/mugilezhil54-dotcom">Download free designs on GitHub</a>
 </div></section>
 
 <script>
